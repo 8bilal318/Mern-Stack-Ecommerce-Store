@@ -46,7 +46,7 @@ function ChatbotWidget() {
             .filter((m) => m !== WELCOME_MESSAGE)
             .map((m) => ({ role: m.role, content: m.content })),
         },
-        { withCredentials: true }
+        { withCredentials: true, timeout: 45000 }
       );
 
       setMessages((prev) => [

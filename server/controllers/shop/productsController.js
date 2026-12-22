@@ -59,7 +59,7 @@ export const searchProducts = async (req, res) => {
       });
     }
 
-    const regEx = new RegExp(keyword.trim(), "i");
+    const regEx = new RegExp(keyword.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
 
     const searchQuery = {
       $or: [
